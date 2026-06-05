@@ -1,0 +1,265 @@
+* {
+  padding: 0;
+  margin: 0;
+  text-decoration: none;
+  list-style: none;
+  outline: none;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+@font-face {
+  font-family: "Vazir";
+  src: url("/fonts/vazir.eot"); /* برای IE قدیمی */
+  src:
+    url("/fonts/vazir.eot?#iefix") format("embedded-opentype"),
+    url("/fonts/vazir.woff2") format("woff2"),
+    url("/fonts/vazir.woff") format("woff"),
+    url("/fonts/vazir.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap; /* برای بهبود تجربه بارگذاری فونت */
+}
+
+body {
+  background: #bcb0a1 !important;
+  direction: rtl;
+  font-family: "vazir" !important;
+}
+
+.select-page {
+  position: fixed;
+  inset: 0;
+  background: #bcb0a1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.select-page .logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 100px;
+  border-radius: 50%;
+  color: #482317;
+  max-width: 50vw;
+  max-height: 50vh;
+  width: auto;
+  height: auto;
+}
+
+.select-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  white-space: nowrap;
+}
+
+.select-buttons button {
+  padding: 15px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  background: #a06545;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+  width: 150px;
+}
+
+.select-buttons button:hover {
+  transform: scale(1.05);
+  background: #683c24;
+}
+
+.switch-menu-btn {
+  display: flex;
+  margin: 13px 20px -36px -48px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 12px;
+  background: #222;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.menu-container {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.category-block {
+  margin-bottom: 40px;
+}
+
+.header-category {
+  display: flex;
+  /* justify-content: center;
+  align-items: center; */
+  margin-right: 30px;
+  font-weight: bold;
+  font-size: 25px;
+  color: #482317;
+}
+.menu-container {
+  padding: 0 20px;
+}
+
+.menu-container .menu-item {
+  width: calc(33.33% - 20px);
+  margin: 10px;
+  background: #a06545;
+  box-shadow: 0 0 10px rgba(117, 117, 117, 0.2);
+  padding: 25px;
+  height: 140px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  border-radius: 20px;
+  height: 155px;
+}
+
+img {
+  height: 100px;
+  width: 110px;
+  border-radius: 20px;
+  margin-left: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.image-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.797);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.modal-image {
+  max-width: 70vw;
+  max-height: 70vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 15%;
+  animation: zoomIn 0.5s ease;
+}
+
+@keyframes zoomIn {
+  from {
+    transform: scale(0.7);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.item-info {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  flex: 1;
+}
+
+.item-info .item-title {
+  font-size: 18px;
+  font-weight: bold;
+  text-align: start;
+}
+.item-info .item-desc {
+  font-size: 12px;
+  flex-grow: 1;
+}
+.item-info .price {
+  margin-top: auto;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.btn-category {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 50px 5%;
+  background: #482317;
+  box-shadow: 0 0 10px rgba(117, 117, 117, 0.2);
+  padding: 15px 20px;
+  border-radius: 35px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+  top: 15px;
+}
+
+.btn-category::-webkit-scrollbar {
+  display: none;
+}
+
+.btn-category .filter-btn {
+  margin: 0 10px;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 30px;
+  background: #a06545;
+  color: white;
+  transition: 0.5s;
+  white-space: nowrap;
+}
+
+.btn-category .active {
+  margin: 0 10px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 30px;
+  background: #683c24;
+  color: white;
+  transition: 0.5s;
+  transform: scale(1.15);
+  box-shadow: 0 9px 15px rgb(31, 15, 9);
+  white-space: nowrap;
+}
+
+@media screen and (max-width: 992px) {
+  main {
+    width: 100%;
+    padding: 0 8px;
+  }
+  .menu-container .menu-item {
+    width: calc(50% - 20px);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  main {
+    width: 100%;
+    padding: 0 0;
+  }
+  .menu-container .menu-item {
+    width: calc(100%);
+    height: 150px;
+  }
+  img {
+    height: 105px;
+    width: 105px;
+    border-radius: 20px;
+    margin-left: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+}
